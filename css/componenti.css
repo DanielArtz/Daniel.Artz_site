@@ -170,7 +170,7 @@
 .footer { background: var(--viola); color: var(--crema); border-top: var(--bordo-spesso) solid var(--notte); }
 .footer__griglia {
   display: grid; gap: var(--spazio);
-  grid-template-columns: 1.3fr 0.9fr 1.3fr auto;
+  grid-template-columns: 1.2fr 1.25fr 1.15fr auto;
   padding-block: calc(var(--spazio) * 1.2);
 }
 .footer__col { display: flex; gap: 14px; align-items: flex-start; min-width: 0; }
@@ -194,7 +194,7 @@
 }
 .email-copia:hover { background: var(--sole); }
 /* Social: un bottone per profilo, icona pixel + nome + utente */
-.lista-social { display: grid; gap: 10px; margin-top: 4px; }
+.lista-social { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: 4px; }
 .social {
   display: flex; align-items: center; gap: 12px;
   padding: 8px 12px; min-height: 44px;
@@ -210,6 +210,8 @@
 .social__utente { font-size: 13px; color: var(--sole); overflow-wrap: anywhere; }
 .social__freccia { margin-left: auto; font-size: 18px; color: var(--lilla); }
 .footer__col--social > div { flex: 1; }
+/* l'ombra dei bottoni (4px) esce a destra: la compensiamo per centrarli tra le due linee tratteggiate */
+.footer__col--social .lista-social { padding-right: 4px; padding-bottom: 4px; }
 
 .form-riga { display: flex; margin-top: 10px; }
 .form-riga input {
