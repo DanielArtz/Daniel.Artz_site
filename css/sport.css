@@ -1,0 +1,105 @@
+/* ==========================================================================
+   SPORT — diario verticale per disciplina (vedi js/pagine/sport.js).
+   I colori di ogni disciplina arrivano da js/dati/sport.js come variabili:
+   --fondo --testo --accento --ombra (e --fondo-prima per la sfumatura)
+   ========================================================================== */
+
+
+/* Barra delle discipline, resta in alto sotto l'header */
+.sport-nav {
+  position: sticky; top: 75px; z-index: 40;
+  background: var(--notte); border-bottom: var(--bordo-spesso) solid var(--notte);
+}
+.sport-nav__riga { display: flex; gap: 8px; overflow-x: auto; padding-block: 8px; scrollbar-width: none; }
+.sport-nav__riga::-webkit-scrollbar { display: none; }
+.sport-nav a {
+  display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0;
+  padding: 4px 12px; min-height: 40px;
+  font-family: var(--font-ui); font-size: 20px; letter-spacing: 0.08em; text-transform: uppercase;
+  text-decoration: none; color: var(--crema);
+  border: 2px solid var(--fondo);
+}
+.sport-nav a.attiva { background: var(--fondo); color: var(--testo); }
+.sport-nav a.suona::after { content: "♪"; animation: nota 0.6s steps(2) infinite; }
+@keyframes nota { 50% { transform: translateY(-3px); } }
+
+/* Ogni disciplina: il colore sfuma dal fondo della precedente */
+.disciplina {
+  position: relative; color: var(--testo);
+  padding: 150px 0 90px;
+  scroll-margin-top: 20px;
+  background:
+    radial-gradient(color-mix(in srgb, var(--testo) 12%, transparent) 1.2px, transparent 1.6px) 0 0 / 18px 18px,
+    linear-gradient(var(--fondo-prima), var(--fondo) 130px);
+}
+
+.disciplina__testa {
+  display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
+  margin-bottom: 48px;
+}
+.disciplina__nome { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; min-width: 0; }
+.disciplina__nome h2 {
+  font-family: var(--font-display); font-size: clamp(22px, 5.6vw, 56px); line-height: 1.1; overflow-wrap: anywhere;
+  text-shadow: 4px 4px 0 var(--accento);
+}
+.disciplina__nome p { margin-top: 8px; font-family: var(--font-ui); font-size: 22px; letter-spacing: 0.08em; text-transform: uppercase; }
+
+.disciplina__lettore {
+  min-width: min(100%, 340px); padding: 10px 14px;
+  background: color-mix(in srgb, var(--ombra) 22%, transparent);   /* scurisce il fondo: testo sempre leggibile */
+  border: 3px solid var(--testo); box-shadow: 5px 5px 0 var(--ombra);
+  color: var(--testo);
+}
+.disciplina__lettore .lettore__play { border-color: var(--testo); }
+.disciplina.suona .disciplina__lettore { animation: battito 0.9s steps(2) infinite; }
+@keyframes battito { 50% { box-shadow: 7px 7px 0 var(--ombra); } }
+
+/* Il flusso dei post: niente card, solo cose che si susseguono */
+.flusso { display: grid; gap: 56px; }
+.post { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 20px 28px; align-items: center; }
+.post--media.post--sx .post__media { grid-column: 1 / 8; }
+.post--media.post--sx .post__testo { grid-column: 8 / 13; }
+.post--media.post--dx .post__media { grid-column: 6 / 13; grid-row: 1; }
+.post--media.post--dx .post__testo { grid-column: 1 / 6; grid-row: 1; text-align: right; }
+.post--solo-testo.post--sx .post__testo { grid-column: 2 / 10; }
+.post--solo-testo.post--dx .post__testo { grid-column: 4 / 12; }
+.post--solo-testo p { font-family: var(--font-ui); font-size: clamp(24px, 2.6vw, 32px); line-height: 1.15; letter-spacing: 0.02em; }
+.post--solo-testo p::before { content: "“"; color: var(--accento); margin-right: 4px; }
+
+.post__media { margin: 0; rotate: var(--ruota, 0deg); }
+.post__media img, .post__finta {
+  width: 100%; border: 4px solid var(--testo); box-shadow: 8px 8px 0 var(--ombra);
+}
+.post__media figcaption {
+  display: inline-block; margin-top: 14px;
+  font-family: var(--font-ui); font-size: 19px; letter-spacing: 0.08em; text-transform: uppercase;
+  background: var(--testo); color: var(--fondo); padding: 0 8px;
+}
+.post__finta {
+  display: grid; place-items: center; align-content: center; gap: 10px;
+  background:
+    repeating-linear-gradient(45deg, color-mix(in srgb, var(--accento) 45%, transparent) 0 14px, transparent 14px 28px),
+    color-mix(in srgb, var(--testo) 18%, var(--fondo));
+  font-family: var(--font-ui); font-size: 18px; letter-spacing: 0.1em;
+}
+.post__finta span { background: var(--testo); color: var(--fondo); padding: 0 8px; }
+.post__data {
+  display: inline-block; font-family: var(--font-ui); font-size: 18px; letter-spacing: 0.1em;
+  border-bottom: 3px solid var(--accento);
+}
+.post__titolo { margin-top: 8px; font-family: var(--font-ui); font-size: clamp(28px, 3vw, 38px); font-weight: 400; line-height: 1; letter-spacing: 0.04em; text-transform: uppercase; }
+.post__testo p { margin-top: 8px; }
+
+@media (max-width: 760px) {
+  .post { grid-template-columns: 1fr; }
+  .post .post__media, .post .post__testo { grid-column: 1 / -1 !important; grid-row: auto !important; text-align: left !important; }
+  .post--dx .post__media { margin-left: 8%; }
+  .post--sx .post__media { margin-right: 8%; }
+  .flusso { gap: 44px; }
+  .disciplina { padding: 120px 0 70px; }
+}
+
+/* Telefoni in orizzontale: l'header non è fisso, la barra sport va in cima */
+@media (max-height: 500px) and (orientation: landscape) {
+  .sport-nav { top: 0; }
+}

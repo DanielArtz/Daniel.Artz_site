@@ -1,0 +1,130 @@
+/* ==========================================================================
+   BASE — variabili del design system, reset, tipografia, sfondi
+   Per cambiare un colore in tutto il sito basta modificare la variabile qui.
+   ========================================================================== */
+
+:root {
+  /* --- Palette retroweb (fasce principali) --- */
+  --notte: #1b1340;        /* sfondo scuro, contorni, testo su chiaro */
+  --notte-2: #2a1f5c;      /* pannelli scuri, interni finestre */
+  --viola: #5b3fa8;        /* fascia footer, dettagli */
+  --arancio: #ff7a3d;      /* fascia calda */
+  --crema: #fff4dc;        /* fascia chiara, testo su scuro */
+  --carta: #f6e6c4;        /* crema più caldo per contrasti interni */
+  --lilla: #c9b8ff;        /* fascia pastello */
+  --teal: #2bb3a8;         /* fascia progetti (dall'immagine di riferimento) */
+
+  /* --- Accenti hippie / Y2K --- */
+  --acido: #b6e84a;        /* verde acido / salvia */
+  --sole: #ffd23f;         /* giallo sole */
+  --cyan: #3fe0f0;
+  --magenta: #ff3fa4;
+
+  /* --- Pastelli (cornici delle gallerie d'arte) --- */
+  --rosa: #ffb8dc;
+  --menta: #a8f0d4;
+  --pesca: #ffc9a3;
+  --cielo: #a9dcff;
+
+  /* --- Ruoli semantici --- */
+  --testo-su-scuro: var(--crema);
+  --testo-su-chiaro: var(--notte);
+  --bordo: var(--notte);
+  --focus: var(--sole);
+
+  /* --- Tipografia --- */
+  --font-display: "Press Start 2P", "Courier New", monospace;  /* titoloni pixel */
+  --font-ui: "VT323", "Courier New", monospace;               /* etichette, nav, bottoni */
+  --font-testo: "IBM Plex Mono", ui-monospace, "Consolas", monospace; /* testo corrente */
+
+  /* --- Misure --- */
+  --bordo-spesso: 3px;
+  --ombra-pixel: 4px 4px 0 var(--notte);
+  --ombra-pixel-grande: 6px 6px 0 var(--notte);
+  --larghezza-max: 1180px;
+  --spazio: clamp(16px, 3vw, 32px);
+}
+
+/* --- Reset essenziale --- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--notte);
+  color: var(--testo-su-scuro);
+  font-family: var(--font-testo);
+  font-size: 15px;
+  line-height: 1.55;
+}
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; }
+button, input { font: inherit; color: inherit; }
+ul { margin: 0; padding: 0; list-style: none; }
+h1, h2, h3, h4, p { margin: 0; }
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* --- Tipografia di utilità --- */
+.font-display { font-family: var(--font-display); letter-spacing: 0.02em; }
+.font-ui { font-family: var(--font-ui); letter-spacing: 0.04em; }
+.maiuscolo { text-transform: uppercase; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* Messaggio per chi ha JavaScript spento */
+.senza-js { padding: 16px var(--spazio); background: var(--sole); color: var(--notte); font-family: var(--font-ui); font-size: 22px; }
+
+/* --- Contenitore centrale --- */
+.contenitore {
+  width: 100%;
+  max-width: var(--larghezza-max);
+  margin: 0 auto;
+  padding: 0 var(--spazio);
+}
+
+/* --- Fasce (bande orizzontali a colore pieno) --- */
+.fascia { position: relative; padding: calc(var(--spazio) * 1.5) 0; }
+.fascia--notte   { background: var(--notte);   color: var(--testo-su-scuro); }
+.fascia--arancio { background: var(--arancio); color: var(--testo-su-chiaro); }
+.fascia--crema   { background: var(--crema);   color: var(--testo-su-chiaro); }
+.fascia--lilla   { background: var(--lilla);   color: var(--testo-su-chiaro); }
+.fascia--teal    { background: var(--teal);    color: var(--testo-su-chiaro); }
+.fascia--viola   { background: var(--viola);   color: var(--testo-su-scuro); }
+
+/* Bordo netto tra fasce, come nell'immagine di riferimento */
+.fascia + .fascia { border-top: var(--bordo-spesso) solid var(--notte); }
+
+/* Sfondo a griglia con stelline (fasce scure) */
+.sfondo-griglia {
+  background-color: var(--notte);
+  background-image:
+    radial-gradient(circle, rgba(255, 244, 220, 0.9) 1px, transparent 1.5px),
+    radial-gradient(circle, rgba(201, 184, 255, 0.6) 1px, transparent 1.5px),
+    linear-gradient(rgba(201, 184, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201, 184, 255, 0.08) 1px, transparent 1px);
+  background-size: 173px 151px, 97px 113px, 24px 24px, 24px 24px;
+  background-position: 13px 29px, 61px 7px, 0 0, 0 0;
+}
+
+/* Motivo a zig-zag (fascia teal) */
+.sfondo-zigzag {
+  background-color: var(--teal);
+  background-image:
+    linear-gradient(135deg, rgba(27, 19, 64, 0.12) 25%, transparent 25%),
+    linear-gradient(225deg, rgba(27, 19, 64, 0.12) 25%, transparent 25%);
+  background-size: 28px 28px;
+  background-position: 0 0, 14px 0;
+}
+
+/* Icone pixel (generate da js/pixel-icone.js) */
+.pixel-icona { image-rendering: pixelated; shape-rendering: crispEdges; flex-shrink: 0; }

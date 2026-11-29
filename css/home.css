@@ -1,0 +1,150 @@
+/* ==========================================================================
+   HOME — layout "scrivania / dashboard" a bande
+   1. Hero (scuro a griglia)   2. Saluto (arancio)   3. Le 4 anime (crema)
+   4. In evidenza + Cool Links (teal)   5. Footer (viola, in componenti.css)
+   ========================================================================== */
+
+/* ---------- 1. HERO ---------- */
+.hero { padding: calc(var(--spazio) * 1.6) 0 calc(var(--spazio) * 1.8); overflow: hidden; }
+.hero__griglia {
+  display: grid; align-items: center; gap: var(--spazio);
+  grid-template-columns: 1fr 1.05fr auto;
+}
+.hero__titolo {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 6vw, 88px);
+  line-height: 1.05; letter-spacing: 0.02em;
+}
+.hero__titolo span { display: block; white-space: nowrap; }
+.hero__titolo span:nth-child(1) { color: var(--arancio); text-shadow: 5px 5px 0 #7a2e12; }
+.hero__titolo span:nth-child(2) { color: var(--teal); text-shadow: 5px 5px 0 #0f4f4a; }
+.hero__tagline {
+  margin-top: 22px;
+  font-family: var(--font-ui); font-size: clamp(22px, 2.4vw, 28px);
+  letter-spacing: 0.1em; text-transform: uppercase; line-height: 1.15;
+}
+.hero__azioni { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 24px; }
+.hero__nota {
+  display: flex; align-items: center; gap: 12px; margin-top: 26px;
+  font-family: var(--font-ui); font-size: 19px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--teal); line-height: 1.1;
+}
+
+/* Scrivania: finestra con le icone-cartella delle 4 anime */
+.scrivania { position: relative; }
+.scrivania::before { /* esplosione/starburst viola dietro la finestra */
+  content: ""; position: absolute; z-index: 0;
+  width: 78%; aspect-ratio: 1; right: -8%; top: -16%;
+  background: var(--viola);
+  clip-path: polygon(50% 0, 58% 30%, 85% 8%, 70% 38%, 100% 35%, 74% 55%, 98% 78%, 66% 70%, 62% 100%, 48% 74%, 28% 96%, 32% 66%, 0 72%, 24% 50%, 4% 24%, 34% 32%, 30% 4%);
+  opacity: 0.85;
+}
+.scrivania .finestra { position: relative; z-index: 1; }
+.scrivania .finestra__corpo {
+  background: var(--teal);
+  background-image: radial-gradient(rgba(27, 19, 64, 0.18) 1px, transparent 1px);
+  background-size: 8px 8px;
+  padding: 24px 16px;
+}
+.scrivania__icone { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.icona-desktop {
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  text-decoration: none; color: var(--notte); padding: 8px 4px;
+  border: 2px dashed transparent;
+}
+.icona-desktop:hover, .icona-desktop:focus-visible { border-color: var(--notte); background: rgba(255, 244, 220, 0.25); outline: none; }
+.icona-desktop__nome {
+  font-family: var(--font-ui); font-size: 18px; letter-spacing: 0.06em;
+  background: var(--crema); padding: 0 6px; border: 2px solid var(--notte);
+}
+.scrivania__stato {
+  display: flex; justify-content: space-between; gap: 8px;
+  background: var(--carta); border-top: var(--bordo-spesso) solid var(--notte);
+  font-family: var(--font-ui); font-size: 17px; letter-spacing: 0.06em; padding: 2px 10px;
+}
+.scrivania__badge { position: absolute; z-index: 2; right: -6px; bottom: -26px; }
+
+/* Dock verticale a destra */
+.dock { display: flex; flex-direction: column; gap: 18px; }
+.dock a {
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  font-family: var(--font-ui); font-size: 16px; letter-spacing: 0.1em; text-transform: uppercase;
+  text-decoration: none; color: var(--crema);
+}
+.dock a:hover { color: var(--sole); }
+
+@media (max-width: 1060px) {
+  .hero__griglia { grid-template-columns: 1fr 1fr; }
+  .dock { display: none; }
+}
+@media (max-width: 900px) {
+  .hero__griglia { grid-template-columns: 1fr; }
+  .scrivania { margin-top: 12px; }
+  .scrivania__badge { right: 8px; }
+  .raggiera { width: 95%; }
+}
+@media (max-width: 560px) {
+  .scrivania__icone { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ---------- 2. SALUTO (fascia arancio) ---------- */
+.saluto { padding: 18px 0; }
+.saluto__riga { display: flex; align-items: center; gap: var(--spazio); }
+.saluto__ciao { display: flex; align-items: center; gap: 14px; flex-shrink: 0; }
+.saluto__ciao h2 { font-family: var(--font-display); font-size: clamp(22px, 2.6vw, 32px); }
+.saluto__testo { max-width: 260px; font-size: 14px; font-weight: 500; }
+.saluto__badge {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+  margin-left: auto; padding-left: var(--spazio);
+  border-left: 2px solid var(--notte);
+}
+.saluto__badge li {
+  display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center;
+  font-family: var(--font-ui); font-size: 16px; letter-spacing: 0.06em; text-transform: uppercase; line-height: 1;
+}
+@media (max-width: 960px) {
+  .saluto__riga { flex-wrap: wrap; }
+  .saluto__badge { margin-left: 0; padding-left: 0; border-left: 0; width: 100%; border-top: 2px solid var(--notte); padding-top: 14px; }
+}
+@media (max-width: 480px) {
+  .saluto__badge { grid-template-columns: repeat(2, 1fr); row-gap: 16px; }
+}
+
+/* ---------- 3. LE 4 ANIME (fascia crema) ---------- */
+.intestazione-fascia { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 22px; }
+.intestazione-fascia h2 { font-family: var(--font-display); font-size: clamp(16px, 1.8vw, 22px); line-height: 1.3; }
+.intestazione-fascia p { font-family: var(--font-ui); font-size: 20px; letter-spacing: 0.06em; }
+
+.anime { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+.anima .finestra__corpo { display: flex; flex-direction: column; gap: 12px; }
+.anima__icona { display: grid; place-items: center; padding: 10px 0 4px; }
+.anima__motto { font-family: var(--font-ui); font-size: 20px; letter-spacing: 0.04em; line-height: 1.1; }
+.anima__descrizione { font-size: 13px; }
+.anima__ultimo {
+  margin-top: auto; padding-top: 10px; border-top: 2px dashed rgba(27, 19, 64, 0.35);
+  font-size: 12px;
+}
+.anima__ultimo strong { display: block; font-family: var(--font-ui); font-size: 15px; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.85; }
+.anima .bottone { align-self: flex-start; font-size: 19px; padding: 2px 12px; }
+
+@media (max-width: 1000px) { .anime { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 540px)  { .anime { grid-template-columns: 1fr; } }
+
+/* ---------- 4. IN EVIDENZA + COOL LINKS (fascia teal) ---------- */
+.evidenza__griglia { display: grid; grid-template-columns: 1fr 260px; gap: 26px; align-items: start; }
+.evidenza__card { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.card { display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: var(--notte); }
+.card:hover .segnaposto { box-shadow: 4px 4px 0 var(--notte); transform: translate(-2px, -2px); }
+.card .segnaposto { transition: transform 0.08s, box-shadow 0.08s; }
+.card__titolo { font-family: var(--font-ui); font-size: 21px; letter-spacing: 0.06em; text-transform: uppercase; line-height: 1; }
+.card__meta { font-size: 12px; opacity: 0.8; }
+
+.cool-links .finestra__corpo { padding: 14px 12px; }
+.webring-bottone { margin-top: 16px; width: 100%; }
+
+@media (max-width: 900px) {
+  .evidenza__griglia { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .evidenza__card { grid-template-columns: 1fr; }
+}

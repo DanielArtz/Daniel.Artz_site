@@ -1,0 +1,42 @@
+/* ==========================================================================
+   SEZIONI — stili delle pagine Sport / Sviluppo / Arte / Musica.
+   Base della Fase 2; nella Fase 3 si aggiungono galleria, player, ecc.
+   ========================================================================== */
+
+.sezione-hero__riga { display: flex; align-items: center; gap: var(--spazio); }
+.sezione-hero__titolo {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 6vw, 72px); line-height: 1.1;
+  text-shadow: 5px 5px 0 var(--viola);
+}
+.sezione-intro { margin-top: 14px; max-width: 60ch; font-size: 14px; opacity: 0.9; }
+.sezione-hero__motto {
+  margin-top: 12px; font-family: var(--font-ui);
+  font-size: clamp(22px, 2.4vw, 28px); letter-spacing: 0.1em; text-transform: uppercase;
+}
+
+/* colore del titolo in base alla sezione */
+.colore-arancio { color: var(--arancio); }
+.colore-teal    { color: var(--teal); }
+.colore-magenta { color: var(--magenta); }
+.colore-acido   { color: var(--acido); }
+
+.sezione-avviso { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; font-size: 14px; }
+
+.lista-voci { display: grid; gap: 12px; margin-bottom: 20px; }
+.voce {
+  display: grid; grid-template-columns: auto 1fr auto; gap: 4px 12px; align-items: baseline;
+  padding: 12px; background: var(--crema); border: 2px solid var(--notte);
+}
+.voce strong { font-family: var(--font-ui); font-size: 22px; font-weight: 400; letter-spacing: 0.06em; text-transform: uppercase; }
+.voce__data { font-size: 12px; opacity: 0.75; }
+.voce p { grid-column: 1 / -1; font-size: 13px; }
+.voce .etichetta { justify-self: start; }
+
+@media (max-width: 540px) {
+  .sezione-hero__riga { flex-direction: column; align-items: flex-start; }
+  .voce { grid-template-columns: 1fr; }
+}
+
+.sezione-hero__ospite { margin-left: auto; }
+@media (max-width: 540px) { .sezione-hero__ospite { display: none; } }

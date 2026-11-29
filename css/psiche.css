@@ -1,0 +1,152 @@
+/* ==========================================================================
+   PSICHE — strato psichedelico sopra lo stile retroweb.
+   Raggiera arcobaleno, prato di funghi, scintille, colature pixel,
+   carta da parati a funghi, personaggini e "modalità trip".
+   Per spegnere tutto basta togliere questo file dalle pagine HTML.
+   ========================================================================== */
+
+/* ---------- Raggiera arcobaleno (dietro la scrivania) ---------- */
+.raggiera {
+  position: absolute; z-index: 0; pointer-events: none;
+  width: 125%; aspect-ratio: 1; left: 50%; top: 50%;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: repeating-conic-gradient(
+    var(--arancio) 0deg 9deg, var(--sole) 9deg 18deg, var(--acido) 18deg 27deg,
+    var(--teal) 27deg 36deg, var(--viola) 36deg 45deg, var(--magenta) 45deg 54deg);
+  -webkit-mask: radial-gradient(circle, #000 0 30%, transparent 30% 34%, #000 34% 52%, transparent 52% 56%, #000 56% 66%, transparent 70%);
+          mask: radial-gradient(circle, #000 0 30%, transparent 30% 34%, #000 34% 52%, transparent 52% 56%, #000 56% 66%, transparent 70%);
+  opacity: 0.32;
+  animation: gira 90s linear infinite;
+}
+@keyframes gira { to { rotate: 360deg; } }
+
+/* ---------- Scintille e occhi che fluttuano ---------- */
+.decoro { position: absolute; z-index: 1; pointer-events: none; }
+.scintilla { animation: brilla 2.6s steps(2, jump-none) infinite; }
+@keyframes brilla { 0%, 100% { opacity: 1; } 50% { opacity: 0.15; } }
+.fluttua { animation: fluttua 5s ease-in-out infinite; }
+@keyframes fluttua { 0%, 100% { translate: 0 0; } 50% { translate: 0 -10px; } }
+
+/* ---------- Prato di funghi (fondo dell'hero) ---------- */
+.hero { padding-bottom: 0; }
+.prato {
+  position: relative; z-index: 1;
+  display: flex; align-items: flex-end; justify-content: space-around; gap: 8px;
+  margin-top: calc(var(--spazio) * 1.4);
+  padding: 0 var(--spazio);
+  height: 70px;
+}
+.prato::after { /* linea d'erba a scalini */
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 12px; z-index: -1;
+  background:
+    linear-gradient(90deg, var(--acido) 50%, #8fc23a 50%) 0 0 / 8px 4px repeat-x,
+    var(--acido);
+  border-top: 4px solid var(--notte);
+  box-shadow: 0 -4px 0 #8fc23a inset;
+}
+.prato .pixel-icona, .prato .sprite-img {
+  position: relative; margin-bottom: 10px;
+  transform-origin: 50% 100%;
+  animation: dondola 3.2s ease-in-out infinite;
+}
+.prato > :nth-child(2n) { animation-delay: -1.1s; animation-duration: 2.7s; }
+.prato > :nth-child(3n) { animation-delay: -2s; animation-duration: 3.8s; }
+@keyframes dondola { 0%, 100% { rotate: -4deg; } 50% { rotate: 4deg; } }
+
+@media (max-width: 600px) {
+  .prato > :nth-child(n + 7) { display: none; }
+}
+
+/* ---------- Colature pixel tra le fasce ---------- */
+.gocciola { z-index: 3; }
+.gocciola::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 100%;
+  height: 32px; pointer-events: none;
+  background: var(--goccia) repeat-x 0 0 / 96px 32px;
+}
+.gocciola--arancio { --goccia: var(--goccia-arancio); }
+.gocciola--notte   { --goccia: var(--goccia-notte); }
+.gocciola--teal    { --goccia: var(--goccia-teal); }
+.gocciola + .fascia { padding-top: calc(var(--spazio) * 1.5 + 24px); }
+
+/* ---------- Carta da parati a funghi (fasce chiare) ---------- */
+.carta-funghi { isolation: isolate; }
+.carta-funghi::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: var(--carta-funghi) repeat 0 0 / 96px 96px;
+  opacity: 0.11;
+}
+
+/* ---------- Personaggini seduti sulle finestre ---------- */
+.anima { position: relative; }
+.anima__ospite {
+  position: absolute; right: 44px; top: 0; translate: 0 -100%;
+  pointer-events: none;
+}
+.anima:hover .anima__ospite { animation: saltino 0.5s steps(3) 1; }
+@keyframes saltino { 50% { translate: 0 calc(-100% - 8px); } }
+.anime { padding-top: 30px; }
+
+/* ---------- Striscia arcobaleno 70s ---------- */
+.arcobaleno {
+  height: 20px;
+  background: linear-gradient(
+    var(--arancio) 0 20%, var(--sole) 20% 40%, var(--acido) 40% 60%,
+    var(--teal) 60% 80%, var(--magenta) 80% 100%);
+  border-bottom: var(--bordo-spesso) solid var(--notte);
+}
+
+/* ---------- Passeggiata del funghetto (sopra il footer) ---------- */
+.passeggiata {
+  position: relative; height: 0;
+  max-width: var(--larghezza-max); margin: 0 auto;
+}
+.passeggiata__omino {
+  position: absolute; bottom: 0; left: 2%;
+  width: 36px; height: 36px;
+  animation: cammina 26s linear infinite alternate;
+}
+.passeggiata__omino .pixel-icona { position: absolute; inset: 0; }
+.passeggiata__omino .fotogramma-b { animation: passo 0.5s steps(1) infinite; }
+.passeggiata__omino .fotogramma-a { animation: passo 0.5s steps(1) infinite reverse; }
+@keyframes cammina { to { left: calc(98% - 36px); } }
+@keyframes passo { 0% { opacity: 1; } 50% { opacity: 0; } }
+
+/* ---------- Bottone "modalità trip" ---------- */
+.bottone-trip {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--magenta); color: var(--notte);
+  border: 2px solid var(--notte); box-shadow: 3px 3px 0 var(--sole);
+  font-family: var(--font-ui); font-size: 19px; letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 4px 12px; cursor: pointer; rotate: 2deg;
+}
+.bottone-trip:hover { box-shadow: 3px 3px 0 var(--cyan); rotate: -2deg; }
+.bottone-trip[aria-pressed="true"] { background: var(--acido); }
+.footer__fondo .bottone-trip { font-size: 16px; padding: 0 8px; margin-left: 8px; rotate: 0deg; box-shadow: none; }
+
+/* ---------- Modalità trip ---------- */
+html.trip main { animation: trip 9s linear infinite; }
+@keyframes trip {
+  from { filter: hue-rotate(0deg) saturate(1.5); }
+  to   { filter: hue-rotate(360deg) saturate(1.5); }
+}
+html.trip .raggiera { opacity: 0.6; animation-duration: 8s; }
+html.trip .prato > * { animation-duration: 0.9s; }
+html.trip .hero__titolo span { animation: onda 1.6s ease-in-out infinite; }
+html.trip .hero__titolo span:nth-child(2) { animation-delay: -0.8s; }
+@keyframes onda { 0%, 100% { skew: 0deg; } 25% { skew: 6deg; } 75% { skew: -6deg; } }
+
+/* Chi ha chiesto meno movimento ha comunque i colori, ma fermi */
+@media (prefers-reduced-motion: reduce) {
+  html.trip main { filter: hue-rotate(130deg) saturate(1.5); }
+  .passeggiata__omino { left: 2%; }
+}
+
+/* ---------- Ritocchi mobile ---------- */
+@media (max-width: 900px) {
+  .scrivania .fluttua { left: auto !important; right: 2%; top: -14% !important; }
+}
+@media (max-width: 1000px) {
+  .anime { row-gap: 48px; }
+}

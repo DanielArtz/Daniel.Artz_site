@@ -1,0 +1,75 @@
+/* ==========================================================================
+   MUSICA — la pila di vinili (vedi js/pagine/musica.js)
+   ========================================================================== */
+
+
+/* fondo color pesca come in refpic/vinile.jpg, con una trama a puntini */
+.musica-scaffale {
+  background-color: #f7d9ae;
+  background-image: radial-gradient(rgba(91, 63, 168, 0.18) 1px, transparent 1.5px);
+  background-size: 14px 14px;
+  color: var(--notte);
+}
+
+.dischi {
+  display: grid; gap: 40px 28px;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+}
+
+.disco { display: flex; flex-direction: column; align-items: center; gap: 14px; scroll-margin-top: 110px; }
+.disco__piatto { position: relative; width: min(100%, 240px); aspect-ratio: 1; }
+/* ombra viola sotto il disco, come nel riferimento */
+.disco__piatto::after {
+  content: ""; position: absolute; z-index: 0;
+  left: 10%; right: 2%; bottom: -4%; height: 11%;
+  background: #b77fa0; opacity: 0.75;
+  clip-path: polygon(8% 0, 92% 0, 100% 40%, 100% 100%, 0 100%, 0 40%);
+}
+.disco__vinile {
+  position: relative; z-index: 1;
+  width: 100%; height: 100%;
+  image-rendering: pixelated;
+  cursor: grab; touch-action: manipulation;
+  user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
+  transition: transform 0.15s;
+}
+.disco__vinile:hover { transform: translateY(-4px); }
+.disco__vinile:focus-visible { outline: 3px dashed var(--viola); outline-offset: 6px; border-radius: 50%; }
+/* mentre suona si può trascinare anche col dito, senza far scorrere la pagina */
+.disco.suona .disco__vinile { touch-action: none; }
+.disco.trascinando .disco__vinile { cursor: grabbing; transform: scale(1.03); }
+
+.disco__info { width: min(100%, 260px); display: grid; gap: 6px; text-align: center; }
+.disco__titolo { font-family: var(--font-ui); font-size: 26px; font-weight: 400; letter-spacing: 0.06em; text-transform: uppercase; line-height: 1; }
+.disco__meta, .disco__note { font-size: 12px; opacity: 0.8; }
+.disco__barra { color: var(--viola); background: var(--crema); }
+.disco.suona .disco__barra { color: var(--magenta); }
+.disco__tempo { font-family: var(--font-ui); font-size: 18px; letter-spacing: 0.08em; }
+.disco.suona .disco__titolo::before { content: "♪ "; color: var(--magenta); }
+.disco:target .disco__piatto { animation: evidenzia-disco 1.6s steps(4) 2; }
+@keyframes evidenzia-disco { 50% { transform: translateY(-10px); } }
+
+/* promemoria in basso a sinistra quando un brano suona */
+.in-onda {
+  position: fixed; left: 16px; bottom: 16px; z-index: 60;
+  display: flex; align-items: center; gap: 10px; max-width: calc(100vw - 32px);
+  background: var(--acido); color: var(--notte);
+  border: var(--bordo-spesso) solid var(--notte); box-shadow: var(--ombra-pixel);
+  padding: 4px 4px 4px 10px;
+  font-family: var(--font-ui); font-size: 20px; letter-spacing: 0.06em; text-transform: uppercase;
+}
+.in-onda[hidden] { display: none; }
+.in-onda__testo { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.in-onda__pausa {
+  display: grid; place-items: center; width: 40px; height: 40px; flex-shrink: 0;
+  background: var(--notte); border: 2px solid var(--notte); cursor: pointer; padding: 0;
+}
+
+@media (max-width: 540px) {
+  .dischi { grid-template-columns: repeat(2, 1fr); gap: 28px 14px; }
+  .disco__titolo { font-size: 21px; }
+  .disco__note { display: none; }
+}
+@media (hover: none) {
+  .disco__vinile:hover { transform: none; }
+}

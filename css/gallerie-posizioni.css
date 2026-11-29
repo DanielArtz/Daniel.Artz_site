@@ -1,0 +1,20 @@
+/* ==========================================================================
+   POSIZIONI DELLE OPERE NELLE GALLERIE
+   Senza regole qui, le opere vengono sparse in automatico.
+   Per decidere tu dove sta un'opera e quanto è grande:
+
+     #opera-ID-GALLERIA-ID-OPERA { --x: 300px; --y: 200px; --w: 320px; }
+
+     --x  distanza dal bordo sinistro della stanza
+     --y  distanza dal bordo in alto
+     --w  larghezza della finestra (l'altezza segue l'immagine)
+
+   Puoi scrivere anche solo una delle tre (es. solo --w per ingrandirla).
+   Scorciatoia: apri la galleria aggiungendo &modifica al link, per esempio
+     galleria.html?g=funghi-cosmici&modifica
+   sposta le opere col mouse, premi "Copia CSS" e incolla qui sotto.
+   ========================================================================== */
+
+/* Galleria: funghi-cosmici (esempio: queste due sono messe a mano) */
+#opera-funghi-cosmici-spora-madre   { --x: 700px; --y: 140px; --w: 340px; }
+#opera-funghi-cosmici-bosco-interno { --w: 460px; }

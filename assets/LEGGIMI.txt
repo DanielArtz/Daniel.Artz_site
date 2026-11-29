@@ -1,0 +1,20 @@
+Cartella dei file multimediali del sito.
+
+  img/    immagini   es. img/arte/funghi/spora.jpg, img/sport/salti/primo.jpg
+  audio/  brani mp3  es. audio/spore.mp3, audio/home.mp3
+  font/   eventuali font scaricati in locale
+
+Dopo aver copiato un file qui, scrivi il suo percorso nel file dati giusto:
+  Musica   js/dati/musica.js    file: "assets/audio/spore.mp3"
+                                copertina: "assets/img/musica/spore.jpg"
+  Arte     js/dati/arte.js      immagine: "assets/img/arte/funghi/spora.jpg"
+                                musica: { file: "assets/audio/galleria.mp3" }
+  Sport    js/dati/sport.js     immagine: "assets/img/sport/salti/primo.jpg"
+                                brano: { file: "assets/audio/salti.mp3" }
+  Sviluppo js/dati/sviluppo.js  copertina: "assets/img/sviluppo/sito.png"
+                                immagini: [{ file: "assets/img/sviluppo/sito-1.png" }]
+  Home     js/dati/config.js    audio.home.file: "assets/audio/home.mp3"
+
+Finché il campo è null il sito usa un segnaposto (immagini psichedeliche
+e brani demo 8 bit generati al volo).
+Consigli: mp3 a 192 kbps; immagini larghe al massimo ~1600 px (jpg o webp).

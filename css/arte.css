@@ -1,0 +1,155 @@
+/* ==========================================================================
+   ARTE — ingresso con le "porte" delle gallerie (arte.html)
+   e stanza esplorabile (galleria.html). Vedi js/pagine/arte.js e galleria.js
+   ========================================================================== */
+
+
+/* ---------- Segnaposto delle opere (sfondi psichedelici) ---------- */
+.opera-finta {
+  position: relative; width: 100%;
+  display: grid; place-items: center;
+  overflow: hidden; color: var(--notte);
+}
+.opera-finta__sprite { filter: drop-shadow(3px 3px 0 var(--notte)); }
+.opera-finta__testo {
+  position: absolute; left: 6px; bottom: 6px;
+  background: var(--crema); border: 2px solid var(--notte); padding: 0 6px;
+  font-family: var(--font-ui); font-size: 14px; letter-spacing: 0.08em;
+}
+
+/* ---------- arte.html: le porte ---------- */
+.porte { display: grid; gap: 30px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+.porta { display: block; color: inherit; text-decoration: none; }
+.porta .finestra { height: 100%; transition: transform 0.1s, box-shadow 0.1s; }
+.porta:hover .finestra, .porta:focus-visible .finestra { transform: translate(-3px, -3px); box-shadow: 9px 9px 0 var(--notte); }
+.porta:focus-visible { outline: none; }
+.porta .finestra__corpo { display: flex; flex-direction: column; gap: 10px; }
+
+.porta__collage {
+  position: relative; aspect-ratio: 4 / 3; overflow: hidden;
+  border: var(--bordo-spesso) solid var(--notte);
+}
+.porta__quadro { position: absolute; box-shadow: var(--ombra-pixel); }
+.porta__quadro .finestra__barra { min-height: 20px; padding: 0 6px; }
+.porta__quadro .finestra__titolo { font-size: 14px; }
+.porta__quadro .finestra__corpo { padding: 4px; }
+.porta__quadro .opera-finta__testo { display: none; }
+.porta__quadro .opera-finta { aspect-ratio: 1 !important; }
+.porta__quadro--1 { width: 46%; left: 6%; top: 10%; rotate: -4deg; }
+.porta__quadro--2 { width: 40%; right: 6%; top: 6%; rotate: 3deg; }
+.porta__quadro--3 { width: 42%; left: 32%; bottom: -8%; rotate: -1deg; }
+.porta:hover .porta__quadro--1 { rotate: -7deg; }
+.porta:hover .porta__quadro--2 { rotate: 6deg; }
+.porta__quadro { transition: rotate 0.2s; }
+.porta__copertina { aspect-ratio: 4 / 3; border: var(--bordo-spesso) solid var(--notte); overflow: hidden; }
+.porta__copertina img { width: 100%; height: 100%; object-fit: cover; }
+
+.porta__titolo { font-family: var(--font-display); font-size: 15px; line-height: 1.4; }
+.porta__descrizione { font-size: 13px; }
+.porta__meta {
+  margin-top: auto; display: flex; justify-content: space-between; gap: 8px;
+  font-family: var(--font-ui); font-size: 19px; letter-spacing: 0.08em; text-transform: uppercase;
+  border-top: 2px dashed rgba(27, 19, 64, 0.35); padding-top: 8px;
+}
+.porta__entra { background: var(--notte); color: var(--crema); padding: 0 8px; }
+
+@media (hover: none) {
+  .porta:hover .finestra { transform: none; box-shadow: var(--ombra-pixel-grande); }
+}
+
+/* ---------- galleria.html: la stanza ---------- */
+.pagina-galleria { overflow: hidden; height: 100vh; height: 100dvh; overscroll-behavior: none; }
+.galleria { position: fixed; inset: 0; }
+.galleria__vista {
+  position: absolute; inset: 0 0 56px 0; overflow: hidden;
+  cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none;
+  background: var(--notte);
+}
+.galleria__vista:focus-visible { outline: 3px solid var(--sole); outline-offset: -3px; }
+.galleria__vista.presa { cursor: grabbing; }
+.galleria__mondo { position: absolute; left: 0; top: 0; will-change: transform; }
+
+.galleria__insegna { position: absolute; left: 120px; top: 90px; max-width: 520px; color: var(--crema); }
+.galleria__insegna h1 {
+  font-family: var(--font-display); font-size: clamp(26px, 4vw, 44px); line-height: 1.15;
+  color: var(--sole); text-shadow: 5px 5px 0 var(--viola);
+}
+.galleria__insegna p { margin-top: 12px; font-family: var(--font-ui); font-size: 22px; letter-spacing: 0.08em; text-transform: uppercase; }
+.galleria__decoro { position: absolute; z-index: 0; opacity: 0.85; pointer-events: none; }
+
+/* Le opere: posizione da css/gallerie-posizioni.css (--x --y --w)
+   oppure automatica (--auto-x --auto-y --auto-w, scritte dal JS) */
+.opera {
+  position: absolute; margin: 0; z-index: 1;
+  left: var(--x, var(--auto-x)); top: var(--y, var(--auto-y)); width: var(--w, var(--auto-w));
+  transition: box-shadow 0.12s;
+}
+.opera:hover { box-shadow: 10px 10px 0 var(--notte); }
+.opera .finestra__barra { min-height: 28px; }
+.opera .finestra__titolo { font-size: 19px; }
+.opera__corpo { padding: 8px; }
+.opera__corpo img { width: 100%; height: auto; border: 2px solid var(--notte); pointer-events: none; }
+.opera__corpo .opera-finta { border: 2px solid var(--notte); }
+
+.galleria__aiuto {
+  position: fixed; left: 50%; top: 18px; z-index: 20; pointer-events: none;
+  transform: translateX(-50%) rotate(-2deg);
+  transition: opacity 0.6s;
+}
+.esplorata .galleria__aiuto { opacity: 0; }
+
+/* Barra in basso, stile barra delle applicazioni */
+.barra-app {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 56px; z-index: 30;
+  display: flex; align-items: center; gap: 10px; padding: 0 8px;
+  background: var(--lilla); color: var(--notte);
+  border-top: var(--bordo-spesso) solid var(--notte);
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.5);
+  font-family: var(--font-ui); font-size: 20px; letter-spacing: 0.06em; text-transform: uppercase;
+}
+.barra-app__start, .barra-app__bottone {
+  display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px;
+  background: var(--crema); color: var(--notte); text-decoration: none; cursor: pointer;
+  border: 2px solid var(--notte); box-shadow: 2px 2px 0 var(--notte);
+  font: inherit; letter-spacing: inherit; text-transform: inherit;
+}
+.barra-app__start { background: var(--acido); font-weight: 400; }
+.barra-app__start:active, .barra-app__bottone:active { transform: translate(2px, 2px); box-shadow: none; }
+.barra-app__titolo { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-left: 6px; }
+.barra-app__speaker { border-color: var(--notte); }
+
+.minimappa {
+  position: relative; flex-shrink: 0; cursor: pointer;
+  background: var(--notte); border: 2px solid var(--notte); box-sizing: content-box;
+}
+.minimappa__punto { position: absolute; background: var(--rosa); }
+.minimappa__vista { position: absolute; border: 2px solid var(--sole); pointer-events: none; }
+
+/* Lightbox: pulsante chiudi nella barra */
+.lightbox__chiudi {
+  width: 26px; height: 26px; padding: 0; cursor: pointer;
+  background: var(--crema); border: 2px solid var(--notte); color: var(--notte);
+  font: 700 16px/1 var(--font-testo);
+}
+.lightbox__riga { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.lightbox__frecce { display: flex; gap: 8px; }
+.lightbox .opera-finta { aspect-ratio: auto; }
+.lightbox .opera-finta__sprite .pixel-icona { width: auto; }
+
+/* Modalità modifica (?modifica nel link) */
+.modifica .opera .finestra__barra { cursor: move; outline: 2px dashed var(--magenta); outline-offset: -2px; }
+.opera__maniglia {
+  position: absolute; right: -8px; bottom: -8px; width: 18px; height: 18px; cursor: nwse-resize;
+  background: var(--magenta); border: 2px solid var(--notte);
+}
+.galleria__pannello {
+  position: fixed; right: 12px; top: 12px; z-index: 40; width: min(420px, calc(100vw - 24px));
+}
+.galleria__pannello .finestra__corpo { display: grid; gap: 8px; font-size: 12px; }
+.galleria__pannello textarea { width: 100%; font: 11px/1.4 var(--font-testo); background: var(--notte-2); color: var(--crema); border: 2px solid var(--notte); padding: 6px; resize: vertical; }
+
+@media (max-width: 600px) {
+  .minimappa, .barra-app__bottone span, .barra-app__start span { display: none; }
+  .barra-app { font-size: 18px; }
+  .galleria__insegna { left: 60px; top: 60px; }
+}

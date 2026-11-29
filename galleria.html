@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Galleria</title>
+  <meta name="description" content="Sport, sviluppo, arte e musica: un angolo personale di internet fatto a mano.">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#1b1340">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=Press+Start+2P&family=VT323&display=swap">
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/componenti.css">
+  <link rel="stylesheet" href="css/arte.css">
+  <link rel="stylesheet" href="css/gallerie-posizioni.css">
+  <link rel="stylesheet" href="css/psiche.css">
+</head>
+<body data-pagina="arte" class="pagina-galleria">
+  <noscript><p class="senza-js">Questo sito è fatto a mano con JavaScript: attivalo per vedere scrivania, vinili e gallerie.</p></noscript>
+  <!-- La galleria da mostrare arriva dal link: galleria.html?g=ID (vedi js/dati/arte.js) -->
+  <main id="galleria" class="galleria"></main>
+
+  <!-- Dati (modifica questi per cambiare i contenuti) -->
+  <script src="js/dati/config.js"></script>
+  <script src="js/dati/sezioni.js"></script>
+  <script src="js/dati/arte.js"></script>
+  <!-- Motore -->
+  <script src="js/pixel-icone.js"></script>
+  <script src="js/componenti.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/psiche.js"></script>
+  <script src="js/pagine/arte-comune.js"></script>
+  <script src="js/pagine/galleria.js"></script>
+</body>
+</html>
