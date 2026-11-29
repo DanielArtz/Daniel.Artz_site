@@ -34,6 +34,7 @@ SITO.config = {
 
   social: [                         // altri profili: copia la riga; "icona" = nome di un'icona pixel
     { nome: "Instagram", utente: "@daniel_2004pk", url: "https://www.instagram.com/daniel_2004pk/", icona: "instagram" },
+    { nome: "GitHub",    utente: "DanielArtz",     url: "https://github.com/DanielArtz", icona: "github" },
   ],
 
   coolLinks: [                      // link amici / siti preferiti / webring

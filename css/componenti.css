@@ -202,6 +202,7 @@
   border: 2px solid var(--notte); box-shadow: 4px 4px 0 var(--notte);
   transition: transform 0.08s, box-shadow 0.08s;
 }
+.social > svg { flex: none; display: block; }
 .social:hover, .social:focus-visible { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--notte); background: var(--notte); }
 .social:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--notte); }
 .social__testo { display: grid; min-width: 0; line-height: 1.1; }
