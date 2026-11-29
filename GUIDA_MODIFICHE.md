@@ -124,3 +124,12 @@ Se servono file con nomi precisi te lo dico io prima di iniziare.
 - **Email:** nel codice c'è solo a pezzi, viene ricomposta nel browser. Ferma i bot più comuni, non tutti.
 - **Pubblicare online:** è un sito statico, va bene qualsiasi hosting gratuito per siti statici (es. GitHub Pages, Netlify, Cloudflare Pages). Basta caricare tutta la cartella.
 - **Sezione nuova:** c'è un modello pronto, `js/pagine/sezione.js`; chiedimela e la collego io.
+
+---
+
+## 7. Versione dei file (cache)
+
+Nelle pagine HTML i file CSS e JS finiscono con `?v=1`. Il browser li tiene in memoria,
+quindi dopo una modifica va cambiato il numero (`?v=2`, `?v=3`...) in tutte le pagine:
+così chi visita il sito scarica subito la versione nuova. Lo aggiorno io a ogni modifica.
+Se vuoi farlo da solo, chiedimi "aggiorna la versione" (o usa Trova e sostituisci dell'editor su `?v=1` in tutti i file .html).
