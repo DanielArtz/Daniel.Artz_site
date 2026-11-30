@@ -7,6 +7,7 @@ window.SITO = window.SITO || {};
 SITO.config = {
   nome: "Daniel.Artz",               // nel logo appare in maiuscolo (solo grafica)
   sottonome: "RICERCA ARTISTICA",    // seconda riga del logo
+  logo: "assets/logo/logo-48.png",  // logo pixel (gatto e onda); null = pianetino pixel
   annoInizio: 2026,
 
   hero: {

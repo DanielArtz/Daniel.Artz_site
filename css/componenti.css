@@ -343,3 +343,11 @@
   .finestra__corpo { padding: 12px; }
   .finestra__titolo { font-size: 19px; }
 }
+
+/* Logo pixel nell'header: ingrandito senza sfocare */
+.logo__img { width: 48px; height: 48px; flex-shrink: 0; image-rendering: pixelated; }
+@media (max-width: 400px) {
+  .logo { gap: 6px; }
+  .logo__testo { font-size: 16px; letter-spacing: 0.08em; }
+  .header__speaker { margin-left: 4px; }
+}

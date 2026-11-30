@@ -43,7 +43,7 @@ window.SITO = window.SITO || {};
       <header class="header">
         <div class="contenitore header__riga">
           <a class="logo" href="index.html" aria-label="${esc(c.nome)} — home">
-            ${SITO.icona("pianeta", 3)}
+            ${c.logo ? `<img class="logo__img" src="${esc(c.logo)}" alt="" width="48" height="48">` : SITO.icona("pianeta", 3)}
             <span class="logo__testo">${esc(c.nome)}<small>${esc(c.sottonome)}</small></span>
           </a>
           <button class="nav-toggle" aria-expanded="false" aria-controls="nav-principale">MENU</button>
