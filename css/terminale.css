@@ -145,6 +145,10 @@
   .cartuccia__corpo, .cartuccia-volante { width: min(150px, 40vw); }
   .cartuccia__titolo { font-size: 18px; }
 }
+/* telefoni stretti: niente spostamento laterale casuale, così le cartucce non escono dallo schermo */
+@media (max-width: 420px) {
+  .cartuccia { --dx: 0px !important; }
+}
 @media (hover: none) {
   .cartuccia:hover { rotate: var(--ruota); translate: var(--dx) var(--dy); }
 }

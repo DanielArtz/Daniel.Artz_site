@@ -77,6 +77,54 @@ SITO.sviluppo = {
       evidenza: true,
     },
     {
+      id: "ym-classifier",
+      titolo: "YM Classifier",
+      tipo: "estensione",
+      data: "2026-11-29",
+      stato: "v1.0.0",
+      colore: "#7b5fd6",
+      copertina: "assets/img/sviluppo/ym-classifier/copertina.jpg",
+      riassunto: "Estensione Chrome che classifica i brani di YouTube Music per lingua e mood e li mette da sola nelle playlist giuste.",
+      tecnologie: ["JavaScript", "Chrome Extension MV3", "YouTube Data API v3", "OAuth 2.0", "chrome.storage"],
+      testo: [
+        "Mentre ascolti music.youtube.com, per ogni brano nuovo compare un piccolo pannello che non interrompe la musica: scegli la lingua e uno o più mood (personalizzabili).",
+        "L'estensione crea, se mancano, le playlist private corrispondenti sul tuo account YouTube e ci aggiunge il brano, evitando i duplicati. Un brano in italiano, energico e nostalgico finisce in tre playlist con un clic.",
+        "Se sei offline o la quota dell'API è finita, le operazioni restano in coda e vengono ritentate da sole, anche con il browser in pausa.",
+        "Niente server: i dati restano nel browser o vanno direttamente a Google. Nessuna analisi, nessuna pubblicità, e si cancella tutto con un clic.",
+      ],
+      immagini: [
+        { file: "assets/img/sviluppo/ym-classifier/promo.jpg", didascalia: "YM Classifier: lingua e mood, playlist in automatico" },
+        { file: "assets/img/sviluppo/ym-classifier/questionario.jpg", didascalia: "Il pannello su YouTube Music mentre suona un brano" },
+        { file: "assets/img/sviluppo/ym-classifier/configurazione.jpg", didascalia: "La pagina Configurazione: account, coda e categorie" },
+      ],
+      link: [
+        { nome: "Codice su GitHub", url: "https://github.com/DanielArtz/ym-classifier" },
+        { nome: "Pagina del progetto", url: "https://danielartz.github.io/ym-classifier/" },
+        { nome: "Informativa privacy", url: "https://danielartz.github.io/ym-classifier/privacy.html" },
+      ],
+      documentazione: [
+        {
+          titolo: "Come funziona",
+          testo: "Un content script legge solo il brano in riproduzione (ID, titolo, artista) e mostra il questionario. Il service worker parla con YouTube Data API v3 e gestisce la coda dei tentativi con chrome.alarms.",
+          codice: "manifest.json             Manifest V3\nbackground/service-worker  API, coda, nuovi tentativi\ncontent/content.js        pannello su music.youtube.com\nscripts/track-detector.js rileva il brano\nscripts/youtube-api.js    playlist e inserimenti\nscripts/storage.js        classificazioni e impostazioni\noptions/                  pagina Configurazione",
+        },
+        {
+          titolo: "Installazione (sviluppo)",
+          testo: "Serve un progetto Google Cloud gratuito con YouTube Data API v3 abilitata e un Client ID OAuth personale: l'estensione non contiene credenziali.",
+          codice: "1. chrome://extensions → Modalità sviluppatore\n2. Carica estensione non pacchettizzata → cartella del progetto\n3. Configurazione → copia l'URI di reindirizzamento\n4. Google Cloud: Client OAuth \"Applicazione Web\" con quell'URI\n5. Incolla il Client ID → Collega account Google",
+        },
+        {
+          titolo: "Permessi",
+          testo: "storage per classificazioni, categorie e coda; identity per l'accesso OAuth a Google; alarms per ritentare le operazioni fallite; accesso a googleapis.com per le playlist. Sulla pagina di YouTube Music non viene letto nient'altro.",
+        },
+        {
+          titolo: "Limiti",
+          testo: "La quota gratuita dell'API è di 10.000 unità al giorno, circa 190 inserimenti in playlist. I brani caricati dagli utenti o non indicizzati dall'API non si possono aggiungere. Prossimo passo: esportare e importare i dati in JSON.",
+        },
+      ],
+      evidenza: true,
+    },
+    {
       id: "chiptune",
       titolo: "Chiptune al volo",
       tipo: "tool",
