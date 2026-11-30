@@ -228,6 +228,10 @@
 .form-riga button:hover { background: var(--sole); }
 
 .mascotte { display: flex; align-items: flex-end; gap: 8px; }
+.mascotte__fungo { display: block; padding: 0; margin: 0; background: none; border: 0; cursor: pointer; }
+.mascotte__fungo:focus-visible { outline: 2px dashed var(--sole); outline-offset: 4px; }
+.mascotte__fungo.saltella { animation: mascotte-salto 0.28s ease-out; }
+@keyframes mascotte-salto { 40% { transform: translateY(-10px) scale(1.08, 0.92); } 70% { transform: translateY(0) scale(0.94, 1.06); } }
 .mascotte__fumetto {
   position: relative; align-self: flex-start;
   background: var(--crema); color: var(--notte);

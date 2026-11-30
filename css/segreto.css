@@ -1,0 +1,141 @@
+/* ==========================================================================
+   SEGRETO — le pagine degli easter egg: funghi, arcobaleni, unicorni e festa.
+   I quattro colori della festa (--festa-1..4) arrivano da js/dati/segreti.js.
+   ========================================================================== */
+
+.pagina-segreta {
+  --festa-1: #ff3fa4; --festa-2: #ffd23f; --festa-3: #b6e84a; --festa-4: #3fe0f0;
+  background: var(--notte);
+}
+
+.festa {
+  position: relative; isolation: isolate; overflow: hidden;
+  min-height: calc(100vh - 72px); min-height: calc(100dvh - 72px);
+  display: grid; place-items: center;
+  padding: calc(var(--spazio) * 1.5) 16px 130px;
+}
+
+/* --- Sfondo: vortice arcobaleno che gira e cambia colore --- */
+.festa__vortice {
+  position: absolute; inset: -60%; z-index: -3;
+  background: repeating-conic-gradient(from 0deg,
+    var(--festa-1) 0 15deg, var(--festa-2) 15deg 30deg,
+    var(--festa-3) 30deg 45deg, var(--festa-4) 45deg 60deg);
+  animation: vortice 14s linear infinite, colori 6s linear infinite;
+}
+.festa--accesa .festa__vortice { animation-duration: 5s, 2.5s; }
+@keyframes vortice { to { rotate: 360deg; } }
+@keyframes colori { to { filter: hue-rotate(360deg); } }
+
+/* scacchiera morbida che ondeggia, come un pavimento da discoteca sciolto */
+.festa__scacchi {
+  position: absolute; inset: 0; z-index: -2; opacity: 0.32; mix-blend-mode: overlay;
+  background:
+    radial-gradient(circle at 50% 45%, transparent 0 18%, rgba(27, 19, 64, 0.55) 70%),
+    repeating-conic-gradient(#fff 0 25%, #1b1340 0 50%) 0 0 / 64px 64px;
+  animation: ondeggia 5s ease-in-out infinite alternate;
+}
+@keyframes ondeggia { from { transform: skew(-6deg, 2deg) scale(1.1); } to { transform: skew(6deg, -2deg) scale(1.2); } }
+
+/* --- Coriandoli che piovono --- */
+.festa__coriandoli { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.festa__coriandoli i {
+  position: absolute; top: -20px; width: 8px; height: 8px;
+  box-shadow: 2px 2px 0 rgba(27, 19, 64, 0.5);
+  animation: piove linear infinite;
+}
+.festa__coriandoli i:nth-child(3n) { width: 6px; height: 12px; }
+.festa__coriandoli i:nth-child(5n) { border-radius: 50%; }
+@keyframes piove {
+  0% { translate: 0 -20px; rotate: 0deg; }
+  100% { translate: var(--deriva, 0) calc(100vh + 40px); rotate: 720deg; }
+}
+
+/* --- Personaggi che volano: unicorni, funghi, arcobaleni --- */
+.festa__volanti { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.volante { position: absolute; filter: drop-shadow(3px 3px 0 rgba(27, 19, 64, 0.6)); animation: galleggia ease-in-out infinite alternate; }
+.volante--1 { animation-name: rimbalza; }
+.volante--2 { animation-name: vortica; }
+.volante--3 { animation-name: pulsa; }
+@keyframes galleggia { from { translate: -20px 10px; rotate: -12deg; } to { translate: 30px -40px; rotate: 12deg; } }
+@keyframes rimbalza { 0%, 100% { translate: 0 0; } 50% { translate: 0 -60px; scale: 1.15 0.9; } }
+@keyframes vortica { to { rotate: 360deg; translate: 40px 20px; } }
+@keyframes pulsa { 0%, 100% { scale: 1; filter: hue-rotate(0deg) drop-shadow(3px 3px 0 rgba(27, 19, 64, 0.6)); } 50% { scale: 1.4; filter: hue-rotate(180deg) drop-shadow(3px 3px 0 rgba(27, 19, 64, 0.6)); } }
+.festa--accesa .volante { animation-duration: 2.2s !important; }
+
+/* --- Palco centrale --- */
+.festa__palco { position: relative; width: min(760px, 100%); display: grid; justify-items: center; gap: 14px; text-align: center; }
+.festa__trovato {
+  margin: 0; padding: 4px 12px; background: var(--notte); color: var(--sole);
+  font-family: var(--font-ui); font-size: clamp(17px, 4.6vw, 22px); letter-spacing: 0.14em; white-space: nowrap;
+  border: 2px solid var(--sole); box-shadow: var(--ombra-pixel);
+  animation: lampeggia 0.8s steps(2) infinite;
+}
+@keyframes lampeggia { 50% { color: var(--magenta); border-color: var(--magenta); } }
+
+/* titolone arcobaleno, ogni lettera balla per conto suo */
+.festa__titolo {
+  margin: 0; font-family: var(--font-display); line-height: 1.25;
+  font-size: clamp(22px, 6.4vw, 60px);
+}
+.festa__titolo .parola { display: inline-block; white-space: nowrap; }
+.festa__titolo .parola span {
+  display: inline-block; color: var(--sole);
+  text-shadow: 3px 3px 0 var(--magenta), 6px 6px 0 var(--viola), 9px 9px 0 var(--notte);
+  animation: lettera 1.1s ease-in-out infinite, arcobaleno 3s linear infinite;
+  animation-delay: calc(var(--i) * -0.09s), calc(var(--i) * -0.2s);
+}
+@keyframes lettera { 0%, 100% { translate: 0 0; rotate: -6deg; } 50% { translate: 0 -0.25em; rotate: 6deg; } }
+@keyframes arcobaleno { to { filter: hue-rotate(360deg); } }
+.festa--accesa .festa__titolo .parola span { animation-duration: 0.45s, 1.2s; }
+
+.festa__motto {
+  margin: 0; max-width: 56ch; padding: 6px 12px;
+  background: var(--crema); color: var(--notte); border: 2px solid var(--notte); box-shadow: var(--ombra-pixel);
+  font-family: var(--font-ui); font-size: 21px; line-height: 1.15;
+  rotate: -1.5deg;
+}
+
+.festa__finestra { width: min(560px, 100%); rotate: 1deg; box-shadow: var(--ombra-pixel-grande); }
+.festa__finestra .finestra__corpo { display: grid; justify-items: center; gap: 10px; text-align: center; }
+.festa__finestra p { margin: 0; }
+.festa__moneta { animation: moneta 1.6s steps(8) infinite; filter: drop-shadow(4px 4px 0 var(--notte)); }
+.festa__moneta--nuova { animation: arriva 0.9s cubic-bezier(.2, 1.6, .4, 1) both, moneta 1.6s steps(8) 0.9s infinite; }
+@keyframes moneta { 0%, 100% { transform: scaleX(1); } 25% { transform: scaleX(0.35); } 50% { transform: scaleX(-1); } 75% { transform: scaleX(-0.35); } }
+@keyframes arriva { from { transform: translateY(-160px) scale(0.2); opacity: 0; } to { transform: none; opacity: 1; } }
+.festa__conto { font-family: var(--font-display); font-size: clamp(12px, 3vw, 16px); line-height: 1.6; color: var(--magenta); text-shadow: 2px 2px 0 var(--notte); }
+.festa__conto span { display: inline-block; margin-left: 8px; padding: 2px 6px; background: var(--notte); color: var(--sole); text-shadow: none; }
+.festa__azioni { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 6px; }
+
+/* --- Esplosione di coriandoli dal bottone FESTA --- */
+.festa__scoppio { position: absolute; left: 50%; top: 50%; z-index: 5; pointer-events: none; }
+.festa__scoppio i {
+  position: absolute; width: 10px; height: 10px; box-shadow: 2px 2px 0 var(--notte);
+  animation: scoppio 1.3s cubic-bezier(.1, .8, .3, 1) both;
+}
+@keyframes scoppio {
+  from { translate: 0 0; scale: 1.4; opacity: 1; }
+  to { translate: var(--dx) calc(var(--dy) + 120px); scale: 0.4; rotate: 540deg; opacity: 0; }
+}
+
+/* --- Trenino di funghetti che balla in fondo --- */
+.trenino {
+  position: absolute; left: 0; bottom: 24px; display: flex; gap: 22px;
+  animation: trenino 16s linear infinite;
+}
+.trenino__omino {
+  position: relative; width: 36px; height: 36px;
+  animation: balla 0.5s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -0.12s);
+}
+.trenino__omino .pixel-icona { position: absolute; inset: 0; }
+.trenino__omino .fotogramma-b { animation: passo 0.5s steps(1) infinite; }
+.trenino__omino .fotogramma-a { animation: passo 0.5s steps(1) infinite reverse; }
+@keyframes trenino { from { translate: -110% 0; } to { translate: 100vw 0; } }
+@keyframes balla { from { translate: 0 0; rotate: -8deg; } to { translate: 0 -14px; rotate: 8deg; } }
+.festa--accesa .trenino { animation-duration: 7s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .festa__vortice, .festa__scacchi, .festa__coriandoli, .volante, .trenino, .trenino__omino,
+  .festa__titolo .parola span, .festa__trovato, .festa__moneta { animation: none !important; }
+  .festa__coriandoli { display: none; }
+}

@@ -28,6 +28,7 @@
     return `
       <div class="contenitore hero__griglia">
         <div>
+          ${SITO.monete ? SITO.monete.hud() : ""}
           <h1 class="hero__titolo">${h.titolo.map((r) => `<span>${esc(r)}</span>`).join("")}</h1>
           <p class="hero__tagline">${h.tagline.map(esc).join("<br>")}</p>
           <div class="hero__azioni">

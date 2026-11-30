@@ -133,3 +133,25 @@ Nelle pagine HTML i file CSS e JS finiscono con `?v=1`. Il browser li tiene in m
 quindi dopo una modifica va cambiato il numero (`?v=2`, `?v=3`...) in tutte le pagine:
 così chi visita il sito scarica subito la versione nuova. Lo aggiorno io a ogni modifica.
 Se vuoi farlo da solo, chiedimi "aggiorna la versione" (o usa Trova e sostituisci dell'editor su `?v=1` in tutti i file .html).
+
+---
+
+## 8. Easter egg e monete
+
+Ogni segreto trovato regala una moneta (massimo 3). Le monete compaiono in alto a sinistra
+nella Home, sopra il titolo, solo dopo averne trovata almeno una. Restano salvate nel browser
+di chi visita (niente server).
+
+| Segreto | Come ci si arriva | Pagina |
+|---|---|---|
+| Unicorno cosmico | scrivendo l'indirizzo a mano: `.../unicorno.html` | `unicorno.html` |
+| Festa arcobaleno | 9 clic di fila sul funghetto in fondo alla pagina (footer) | `arcobaleno.html` |
+| Terzo | in arrivo | — |
+
+- **Testi, colori, personaggi e musica** dei segreti: `js/dati/segreti.js`.
+- **Aggiungere il terzo:** copia `unicorno.html` con un nome nuovo, cambia `data-segreto="..."`
+  e compila il terzo blocco in `js/dati/segreti.js` (al posto di `pagina: null`).
+- **Rimettere le monete a zero (per provare):** nella console del browser
+  `localStorage.removeItem("sito-monete")`.
+- Le pagine segrete hanno `noindex`: i motori di ricerca non le mostrano. Chi legge il codice
+  sorgente però può trovarle, come in ogni easter egg di un sito statico.

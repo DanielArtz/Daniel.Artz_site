@@ -34,7 +34,7 @@ SITO.sviluppo = {
       stato: "online",
       colore: "#2bb3a8",
       copertina: "assets/img/sito/home.jpg",
-      riassunto: "Daniel.Artz, il mio sito personale: retroweb anni 90, pixel art e funghi, fatto a mano senza framework.",
+      riassunto: "Daniel.Artz, il mio sito personale: retroweb anni 90, pixel art e funghi, vibecodato senza framework.",
       tecnologie: ["HTML", "CSS", "JavaScript", "Canvas", "Web Audio", "GitHub Pages"],
       testo: [
         "Il sito che stai guardando. Stile retroweb 90s/Y2K con fasce colorate, finestre da vecchio sistema operativo e icone pixel, più un livello psichedelico: prato di funghi, colature tra le fasce, un funghetto che passeggia sopra il footer e la modalità trip.",
@@ -44,7 +44,7 @@ SITO.sviluppo = {
       ],
       immagini: [
         { file: "assets/img/sito/home.jpg", didascalia: "La Home, la scrivania" },
-        { file: "assets/img/sito/sport.jpg", didascalia: "Sport: un diario che scorre" },
+        { file: "assets/img/sito/sport.jpg", didascalia: "Sport: un diario che salta" },
         { file: "assets/img/sito/sviluppo.jpg", didascalia: "Sviluppo: il terminale delle cartucce" },
         { file: "assets/img/sito/arte.jpg", didascalia: "Una galleria d'arte da esplorare" },
         { file: "assets/img/sito/musica.jpg", didascalia: "La pagina Musica con i vinili" },

@@ -148,3 +148,22 @@
 @media (max-width: 640px) {
   .evidenza__card { grid-template-columns: 1fr; }
 }
+
+/* --- Contatore delle monete in Home (in alto a sinistra nell'hero) --- */
+.monete {
+  display: inline-flex; align-items: center; gap: 10px; margin-bottom: 14px;
+  padding: 6px 10px; background: var(--notte-2);
+  border: 2px solid var(--sole); box-shadow: var(--ombra-pixel);
+}
+.monete__etichetta, .monete__conto { font-family: var(--font-ui); font-size: 20px; letter-spacing: 0.12em; color: var(--sole); }
+.monete__lista { display: flex; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.monete__moneta { position: relative; display: block; animation: moneta-gira 2.4s steps(8) infinite; }
+.monete__moneta:focus-visible { outline: 2px dashed var(--sole); outline-offset: 3px; }
+.monete__moneta--vuota { animation: none; filter: grayscale(1) brightness(0.45); }
+.monete__moneta--vuota b {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  font-family: var(--font-ui); font-size: 22px; color: var(--crema); filter: none;
+}
+
+@keyframes moneta-gira { 0%, 100% { transform: scaleX(1); } 25% { transform: scaleX(0.35); } 50% { transform: scaleX(-1); } 75% { transform: scaleX(-0.35); } }
+@media (prefers-reduced-motion: reduce) { .monete__moneta { animation: none; } }

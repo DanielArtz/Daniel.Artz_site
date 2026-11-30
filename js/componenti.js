@@ -104,7 +104,7 @@ window.SITO = window.SITO || {};
             </div>
           </div>
           <div class="footer__col mascotte">
-            ${SITO.icona("fungo", 4)}
+            <button type="button" class="mascotte__fungo" aria-label="Funghetto">${SITO.icona("fungo", 4)}</button>
             <div>
               <div class="mascotte__fumetto">${esc(f.mascotteFumetto)}</div>
               <p class="mascotte__grazie">${f.mascotteGrazie.map(esc).join("<br>")} <span class="cuore">♥</span></p>
@@ -211,6 +211,33 @@ window.SITO = window.SITO || {};
     });
   }
 
+  /* Easter egg: N clic di fila sulla mascotte del footer aprono una pagina segreta
+     (numero di clic e pagina in js/dati/segreti.js → mascotte) */
+  function collegaMascotte() {
+    const bottone = document.querySelector(".mascotte__fungo");
+    const fumetto = document.querySelector(".mascotte__fumetto");
+    const regola = SITO.segreti && SITO.segreti.mascotte;
+    if (!bottone || !regola) return;
+    const normale = fumetto ? fumetto.textContent : "";
+    let clic = 0, timer = null;
+    bottone.addEventListener("click", () => {
+      clic++;
+      clearTimeout(timer);
+      timer = setTimeout(() => { clic = 0; if (fumetto) fumetto.textContent = normale; }, 1400);
+      bottone.classList.remove("saltella");
+      void bottone.offsetWidth; // riavvia l'animazione
+      bottone.classList.add("saltella");
+      if (SITO.audio) SITO.audio.bip(330 + clic * 70, 0.06);
+      if (fumetto) fumetto.textContent = clic < regola.clic ? `BLIP${"!".repeat(Math.min(clic, 6))}` : "WOOOAH!";
+      if (clic >= regola.clic) {
+        clearTimeout(timer);
+        if (SITO.audio) [660, 880, 1320].forEach((f, i) => SITO.audio.bip(f, 0.12, i * 0.09));
+        document.documentElement.classList.add("trip");
+        setTimeout(() => { window.location.href = regola.pagina; }, 700);
+      }
+    });
+  }
+
   function monta() {
     const pagina = document.body.dataset.pagina || "home";
     const h = document.querySelector('[data-componente="header"]');
@@ -219,12 +246,13 @@ window.SITO = window.SITO || {};
     if (f) f.outerHTML = footer();
     attivaEmail();
 
-    // Sottofondo con altoparlante nell'header: la Home ha il suo brano (js/pagine/home.js),
-    // le altre pagine usano un loop 8 bit generato dal sito.
+    // Sottofondo con altoparlante nell'header. data-sottofondo="sito" = loop 8 bit generato qui;
+    // la Home e le pagine segrete hanno il loro brano (lo fanno partire i loro script).
     collegaFrecceMenu();
+    collegaMascotte();
 
     const sottofondo = document.body.dataset.sottofondo;
-    if (sottofondo && sottofondo !== "home" && SITO.audio) {
+    if (sottofondo === "sito" && SITO.audio) {
       SITO.audio.sottofondo({ chiave: sottofondo, seme: `${sottofondo}-8bit`, stile: "chip", volume: 0.3 });
     }
 

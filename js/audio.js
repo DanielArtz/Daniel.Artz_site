@@ -45,6 +45,7 @@ window.SITO = window.SITO || {};
     sport:   { bpm: [148, 166], scale: ["minore", "dorica"], batteria: 2, arpeggio: true, pad: false, eco: 0.15, basso: "galoppo" },
     vinile:  { bpm: [92, 120], scale: ["minore", "dorica", "maggiore"], batteria: 1, arpeggio: true, pad: true, eco: 0.3, basso: "ottave" },
     ambient: { bpm: [64, 78], scale: ["dorica", "maggiore"], batteria: 0, arpeggio: false, pad: true, eco: 0.45, basso: "lungo" },
+    festa:   { bpm: [150, 164], scale: ["maggiore"], batteria: 2, arpeggio: true, pad: true, eco: 0.18, basso: "ottave" }, // pagine segrete
   };
 
   const freq = (midi) => 440 * Math.pow(2, (midi - 69) / 12);
@@ -141,7 +142,7 @@ window.SITO = window.SITO || {};
         suona(t, battuta, freq(grado(scala, radice, acc + k)) * (1 + j * 0.002), "triangolo", 0.055, { att: 0.25, ril: 0.4, cala: 0.2 }));
 
       // arpeggio
-      if (S.arpeggio && b >= intro && (sezione === 2 || b % 2 === 1 || stile === "sport")) {
+      if (S.arpeggio && b >= intro && (sezione === 2 || b % 2 === 1 || stile === "sport" || stile === "festa")) {
         for (let p = 0; p < 16; p++) {
           const k = [0, 2, 4, 7][p % 4];
           suona(t + p * passo, passo * 0.6, freq(grado(scala, radice + 12, acc + k)), "quadra", 0.045, { duty: 0.125, ril: 0.01 });

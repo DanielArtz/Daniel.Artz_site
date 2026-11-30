@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Segreto</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Una pagina segreta. Shh.">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#ff3fa4">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=Press+Start+2P&family=VT323&display=swap">
+
+  <link rel="stylesheet" href="css/base.css?v=13">
+  <link rel="stylesheet" href="css/componenti.css?v=13">
+  <link rel="stylesheet" href="css/psiche.css?v=13">
+  <link rel="stylesheet" href="css/segreto.css?v=13">
+</head>
+<!-- Pagina segreta: i testi stanno in js/dati/segreti.js (id "unicorno") -->
+<body data-pagina="segreto" data-segreto="unicorno" data-sottofondo="segreto" class="pagina-segreta">
+  <noscript><p class="senza-js">Qui c'è una festa, ma serve JavaScript per entrare.</p></noscript>
+  <div data-componente="header"></div>
+  <main id="sezione"></main>
+  <div data-componente="footer"></div>
+
+  <!-- Dati -->
+  <script src="js/dati/config.js?v=13"></script>
+  <script src="js/dati/sezioni.js?v=13"></script>
+  <script src="js/dati/segreti.js?v=13"></script>
+  <!-- Motore -->
+  <script src="js/pixel-icone.js?v=13"></script>
+  <script src="js/componenti.js?v=13"></script>
+  <script src="js/audio.js?v=13"></script>
+  <script src="js/psiche.js?v=13"></script>
+  <script src="js/monete.js?v=13"></script>
+  <script src="js/pagine/segreto.js?v=13"></script>
+</body>
+</html>
