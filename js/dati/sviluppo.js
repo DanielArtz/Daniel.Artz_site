@@ -33,7 +33,7 @@ SITO.sviluppo = {
       data: "2026-11-30",
       stato: "online",
       colore: "#2bb3a8",
-      copertina: null,
+      copertina: "assets/img/sito/home.jpg",
       riassunto: "Daniel.Artz, il mio sito personale: retroweb anni 90, pixel art e funghi, fatto a mano senza framework.",
       tecnologie: ["HTML", "CSS", "JavaScript", "Canvas", "Web Audio", "GitHub Pages"],
       testo: [
@@ -43,9 +43,11 @@ SITO.sviluppo = {
         "Finché mancano foto e brani veri, il sito genera da solo i segnaposto: immagini psichedeliche e brani demo 8 bit composti al volo nel browser.",
       ],
       immagini: [
-        { file: null, didascalia: "La Home, la scrivania" },
-        { file: null, didascalia: "La pagina Musica con i vinili" },
-        { file: null, didascalia: "Una galleria d'arte da esplorare" },
+        { file: "assets/img/sito/home.jpg", didascalia: "La Home, la scrivania" },
+        { file: "assets/img/sito/sport.jpg", didascalia: "Sport: un diario che scorre" },
+        { file: "assets/img/sito/musica.jpg", didascalia: "La pagina Musica con i vinili" },
+        { file: "assets/img/sito/arte.jpg", didascalia: "Una galleria d'arte da esplorare" },
+        { file: "assets/img/sito/sviluppo.jpg", didascalia: "Sviluppo: il terminale delle cartucce" },
       ],
       link: [
         { nome: "Codice su GitHub", url: "https://github.com/DanielArtz/Daniel.Artz_site" },
