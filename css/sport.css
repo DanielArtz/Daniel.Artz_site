@@ -67,9 +67,11 @@
 .post--solo-testo p::before { content: "“"; color: var(--accento); margin-right: 4px; }
 
 .post__media { margin: 0; rotate: var(--ruota, 0deg); }
-.post__media img, .post__finta {
+.post__media img, .post__finta, .post__video {
   width: 100%; border: 4px solid var(--testo); box-shadow: 8px 8px 0 var(--ombra);
 }
+/* video (anche verticali): mai più alti dello schermo */
+.post__video { display: block; max-height: 82vh; max-height: 82dvh; width: auto; max-width: 100%; background: var(--testo); }
 .post__media figcaption {
   display: inline-block; margin-top: 14px;
   font-family: var(--font-ui); font-size: 19px; letter-spacing: 0.08em; text-transform: uppercase;

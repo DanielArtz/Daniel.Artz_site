@@ -11,6 +11,11 @@
 
   /* ---------- Post ---------- */
   function media(p, d) {
+    if (p.video) {
+      const poster = p.poster || p.video.replace(/\.mp4$/i, ".jpg");
+      return `<video class="post__video" src="${esc(p.video)}" poster="${esc(poster)}" controls playsinline preload="none"
+        aria-label="${esc(p.didascalia || p.titolo || "Video")}"></video>`;
+    }
     if (p.immagine) return `<img src="${esc(p.immagine)}" alt="${esc(p.didascalia || p.titolo || "")}" loading="lazy">`;
     return `
       <div class="post__finta" style="aspect-ratio:${esc(p.formato || "4/3")}">
@@ -20,7 +25,7 @@
   }
 
   function post(p, i, d) {
-    const conMedia = !!(p.immagine || p.formato);
+    const conMedia = !!(p.video || p.immagine || p.formato);
     const lato = i % 2 ? "dx" : "sx";
     const ruota = ((i % 3) - 1) * 1.6;
     return `
@@ -169,6 +174,9 @@
         if (isFinite(a.duration)) salta(); else a.addEventListener("loadedmetadata", salta, { once: true });
       });
     });
+
+    // un audio alla volta: se parte un video si ferma il brano, e viceversa
+    main.querySelectorAll(".post__video").forEach((v) => SITO.audio.registra(v));
 
     SITO.ui.monta();
     osservaSezioni();
