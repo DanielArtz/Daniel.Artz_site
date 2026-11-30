@@ -197,6 +197,13 @@ window.SITO = window.SITO || {};
     if (f) f.outerHTML = footer();
     attivaEmail();
 
+    // Sottofondo con altoparlante nell'header: la Home ha il suo brano (js/pagine/home.js),
+    // le altre pagine usano un loop 8 bit generato dal sito.
+    const sottofondo = document.body.dataset.sottofondo;
+    if (sottofondo && sottofondo !== "home" && SITO.audio) {
+      SITO.audio.sottofondo({ chiave: sottofondo, seme: `${sottofondo}-8bit`, stile: "chip", volume: 0.3 });
+    }
+
     const toggle = document.querySelector(".nav-toggle");
     const nav = document.getElementById("nav-principale");
     if (toggle && nav) {
