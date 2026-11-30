@@ -195,6 +195,14 @@
   background: repeating-linear-gradient(45deg, #0b1a0e 0 10px, #10301a 10px 20px);
   font-family: var(--font-ui); font-size: 18px; letter-spacing: 0.1em;
 }
+/* foto cliccabile: si ingrandisce nel lightbox */
+.progetto__apri { display: block; width: 100%; padding: 0; margin: 0; background: none; border: 0; cursor: zoom-in; }
+.progetto__apri:hover img { filter: brightness(1.08); }
+.progetto__apri:focus-visible { outline: 3px dashed var(--fosforo); outline-offset: 4px; }
+.lightbox__frecce[hidden] { display: none; }
+.lightbox .finestra__corpo { overflow: auto; }
+.lightbox__chiudi { color: var(--notte); background: var(--crema); border: 2px solid var(--notte); width: 30px; height: 26px; padding: 0; font: 22px/1 var(--font-ui); cursor: pointer; }
+.lightbox__chiudi:hover, .lightbox__chiudi:focus-visible { background: var(--sole); }
 .progetto__immagine figcaption { margin-top: 6px; font-family: var(--font-ui); font-size: 18px; letter-spacing: 0.06em; color: var(--fosforo-tenue); text-shadow: none; }
 .progetto__espelli { justify-self: start; }
 
