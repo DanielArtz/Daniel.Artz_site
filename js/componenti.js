@@ -189,6 +189,28 @@ window.SITO = window.SITO || {};
 
   /* Monta header/footer e attiva i comportamenti comuni.
      Va chiamata DOPO aver costruito il contenuto della pagina. */
+  /* Frecce ← → passano alla pagina precedente/successiva del menu (Home, Sport, Sviluppo, Arte, Musica).
+     Non interferiscono con: lightbox aperti, campi di testo, il vinile (che usa le frecce per il tempo),
+     e la galleria (che usa le frecce per esplorare la stanza). */
+  function collegaFrecceMenu() {
+    if (document.body.classList.contains("pagina-galleria")) return;
+    const ordine = ["index.html", ...SITO.sezioni.map((s) => s.pagina)];
+    const corrente = document.body.dataset.pagina === "home" ? "index.html"
+      : (SITO.sezioni.find((s) => s.id === document.body.dataset.pagina) || {}).pagina;
+    const i = ordine.indexOf(corrente);
+    if (i < 0) return;
+
+    document.addEventListener("keydown", (e) => {
+      if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      if (e.target.closest && e.target.closest("input, textarea, select, [contenteditable], canvas")) return;
+      const aperto = document.querySelector(".lightbox:not([hidden])");
+      if (aperto) return;
+      const dove = ordine[(i + (e.key === "ArrowRight" ? 1 : -1) + ordine.length) % ordine.length];
+      window.location.href = dove;
+    });
+  }
+
   function monta() {
     const pagina = document.body.dataset.pagina || "home";
     const h = document.querySelector('[data-componente="header"]');
@@ -199,6 +221,8 @@ window.SITO = window.SITO || {};
 
     // Sottofondo con altoparlante nell'header: la Home ha il suo brano (js/pagine/home.js),
     // le altre pagine usano un loop 8 bit generato dal sito.
+    collegaFrecceMenu();
+
     const sottofondo = document.body.dataset.sottofondo;
     if (sottofondo && sottofondo !== "home" && SITO.audio) {
       SITO.audio.sottofondo({ chiave: sottofondo, seme: `${sottofondo}-8bit`, stile: "chip", volume: 0.3 });
