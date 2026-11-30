@@ -45,9 +45,9 @@ SITO.sviluppo = {
       immagini: [
         { file: "assets/img/sito/home.jpg", didascalia: "La Home, la scrivania" },
         { file: "assets/img/sito/sport.jpg", didascalia: "Sport: un diario che scorre" },
-        { file: "assets/img/sito/musica.jpg", didascalia: "La pagina Musica con i vinili" },
-        { file: "assets/img/sito/arte.jpg", didascalia: "Una galleria d'arte da esplorare" },
         { file: "assets/img/sito/sviluppo.jpg", didascalia: "Sviluppo: il terminale delle cartucce" },
+        { file: "assets/img/sito/arte.jpg", didascalia: "Una galleria d'arte da esplorare" },
+        { file: "assets/img/sito/musica.jpg", didascalia: "La pagina Musica con i vinili" },
       ],
       link: [
         { nome: "Codice su GitHub", url: "https://github.com/DanielArtz/Daniel.Artz_site" },
